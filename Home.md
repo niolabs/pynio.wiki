@@ -28,7 +28,7 @@ To get started, create an `Instance` and you're ready to go.
 
 ### Instance configuration
 
-The `Instance` needs to know where it is runnings and proper credentials.
+The `Instance` needs a host, port and credentials.
 
 ```python
 from pynio import Instance
@@ -39,7 +39,7 @@ creds = ('User', 'User')
 instance = Instance(host, port, creds)
 ```
 
-`Instance` has default values, so the same thing could be shortened.
+The `Instance` has default values, so the same thing could be shortened.
 
 ```python
 from pynio import Instance
@@ -68,7 +68,7 @@ from pynio import Instance, Block
 instance = Instance()
 
 sim = Block('sim', 'Simulator')
-instance.add_block(sim)
+instance.add_block(sim) # NOTE: should this be called create instead of add?
 logger = Block('logger', 'LoggerBlock')
 instance.add_block(logger)
 
@@ -86,8 +86,8 @@ sim = instance.blocks.get('sim')
 logger = instance.blocks.get('logger')
 
 service = Service('new_service')
-service.connect(sim, logger)
-instance.add_service(service)
+service.connect(sim, logger) # NOTE: should you have to add the blocks to the service first?
+instance.add_service(service) # NOTE: should this be called create instead of add?
 
 # now update the service
 sim2 = instance.blocks.get('sim2')
