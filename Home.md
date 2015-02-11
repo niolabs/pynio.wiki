@@ -72,7 +72,7 @@ instance.add_block(sim) # NOTE: should this be called create instead of add?
 logger = Block('logger', 'LoggerBlock')
 instance.add_block(logger)
 
-sim['interval']['seconds'] = 5
+sim.config = {'interval': {'seconds': 5}} # ideally this would be: sim['interval']['seconds'] = 5
 sim.save() # Raises Exception if not already added to instance.
 ```
 
