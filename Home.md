@@ -1,4 +1,4 @@
-# nio-python
+# pynio
 
 A module for interacting with running nio instance's REST API.
 
